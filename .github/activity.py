@@ -54,7 +54,8 @@ for mode in ['light','dark']:
  b=rect(1,1,958,276,bg,15,f'stroke="{edge}"')
  for i,(k,v) in enumerate([('Public repos',len(repos)),('Stars incl. forks',sum(r['stargazers_count'] for r in repos)),('Contributions',count),('Active days',len(active))]):
   x=30+i*234
-  b+=txt(x,41,k,20,muted,600)+txt(x,86,str(v),38,ink,700)
+  label = ['公开仓库', '获星数（含分叉）', '贡献次数', '活跃天数'][i]
+  b+=txt(x,28,k,18,muted,600)+txt(x,51,label,16,muted)+txt(x,92,str(v),36,ink,700)
  dots=['#2c263b' if dark else '#e5def4','#ae90ec','#935af9','#8044e5','#6822ff']
  route=[(-1,3)]
  for x,y,l in active+[(53,3,0)]:
@@ -72,5 +73,5 @@ for mode in ['light','dark']:
  for i in reversed(range(7)):
   coords=[xy(*p) for p in [( -1,3)]*(i+1)+route+[(53,3)]*(10-i)]
   b+=f'<rect x="-7" y="-7" width="14" height="14" rx="4" fill="{(aqua if dark else "#008378") if i==0 else purple}" opacity="{1-i*.105}"><animateTransform attributeName="transform" type="translate" values="'+';'.join(f'{x} {y}' for x,y in coords)+'" dur="14s" repeatCount="indefinite"/></rect>'
- b+=txt(30,259,'PUBLIC ACTIVITY    /    '+min(d[1] for d in days)+'    —    '+max(d[1] for d in days),16,muted,400,True)
+ b+=txt(30,259,'公开贡献   /   PUBLIC ACTIVITY    /    '+min(d[1] for d in days)+'    —    '+max(d[1] for d in days),16,muted,400,False)
  save('activity-'+mode,278,b)
